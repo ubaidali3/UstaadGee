@@ -1,15 +1,18 @@
-// Builds the Express app (security middleware + API). server.js starts it; tests import it directly.
+// Builds the Express app (security middleware + API).
+// Local: server.js starts it. Vercel: the default export below handles requests.
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import rateLimit from 'express-rate-limit';
+import mongoose from 'mongoose';
 import api from './routes/api.js';
-import { allowedOrigins, originGuard } from './services/security.js';
+import { allowedOrigins, originGuard, checkSecrets } from './services/security.js';
+import { runMigrations } from './services/migrate.js';
 
 export function createApp() {
   const app = express();
-  // Behind a reverse proxy (Render, Railway, Nginx...) set TRUST_PROXY=1 so rate limits use the real client IP.
+  // Behind a reverse proxy (Vercel, Render, Nginx...) set TRUST_PROXY=1 so rate limits use the real client IP.
   if (process.env.TRUST_PROXY)
     app.set('trust proxy', Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY);
   app.disable('x-powered-by');
@@ -79,4 +82,33 @@ export function createApp() {
     res.status(500).json({ error: 'Internal server error' });
   });
   return app;
+}
+
+// Vercel entry point. Local par server.js hi use hota hai.
+let vercelApp;
+let dbReady;
+
+export default async function handler(req, res) {
+  try {
+    if (!vercelApp) {
+      for (const key of ['MONGO_URI', 'JWT_SECRET', 'FRONTEND_URL'])
+        if (!process.env[key]) throw new Error(`Missing ${key}`);
+      checkSecrets();
+      vercelApp = createApp();
+    }
+    dbReady ??= mongoose
+      .connect(process.env.MONGO_URI)
+      .then(() => runMigrations().catch((e) => console.error('Migration failed:', e.message)))
+      .catch((e) => {
+        dbReady = undefined;
+        throw e;
+      });
+    await dbReady;
+  } catch (e) {
+    console.error(e.message);
+    res.statusCode = 500;
+    res.setHeader('Content-Type', 'application/json');
+    return res.end(JSON.stringify({ error: 'Server setup error' }));
+  }
+  return vercelApp(req, res);
 }
