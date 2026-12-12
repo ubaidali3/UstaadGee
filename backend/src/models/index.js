@@ -1,0 +1,19 @@
+// Every Mongoose model lives in its own file; import them from here.
+export { User } from './User.js';
+export { RepairRequest } from './RepairRequest.js';
+export { Bid } from './Bid.js';
+export { Booking } from './Booking.js';
+export { Conversation } from './Conversation.js';
+export { Message } from './Message.js';
+export { Warranty } from './Warranty.js';
+export { WarrantyClaim } from './WarrantyClaim.js';
+export { CashPaymentRecord } from './CashPaymentRecord.js';
+export { Review } from './Review.js';
+export { Notification } from './Notification.js';
+export { Dispute } from './Dispute.js';
+export { AdminAuditLog } from './AdminAuditLog.js';
+export { EmailOtpChallenge } from './EmailOtpChallenge.js';
+export { LegalAcceptance } from './LegalAcceptance.js';
+export { SkillChangeRequest } from './SkillChangeRequest.js';
+export { SecurityEvent } from './SecurityEvent.js';
+export { CaptchaUse } from './CaptchaUse.js';

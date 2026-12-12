@@ -1,0 +1,17 @@
+export const publicUser = (u) => ({
+  id: u.id,
+  name: u.name,
+  email: u.email,
+  role: u.role,
+  verification: u.verification,
+  avatarUrl: u.avatarUrl || '',
+  portfolioImages: u.portfolioImages || [],
+  city: u.city || '',
+  area: u.area || '',
+  skills: u.skills || [],
+  address: u.address?.toObject?.() || u.address || {},
+  primarySkill: u.primarySkill || null,
+  skillStatus: u.skillStatus || null,
+  subtypes: u.subtypes || [],
+  createdAt: u.createdAt,
+});
