@@ -3,7 +3,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { COMPANY, LEGAL_DOCS, LEGAL_META, LEGAL_ORDER } from '../../legal/legalContent.js';
 
-const SHOW_DRAFT_NOTICE = import.meta.env.VITE_LEGAL_DRAFT_NOTICE !== 'false';
+// const SHOW_DRAFT_NOTICE = import.meta.env.VITE_LEGAL_DRAFT_NOTICE !== 'false';
 
 export const longDate = (d) =>
   new Date(`${d}T00:00:00`).toLocaleDateString('en-GB', {
@@ -75,7 +75,7 @@ function Block({ b }) {
 }
 
 export function DraftNotice() {
-  if (!SHOW_DRAFT_NOTICE) return null;
+  // if (!SHOW_DRAFT_NOTICE) return null;
   return (
     <div className="notice notice-warn legal-draft" role="note">
       <AlertTriangle size={18} aria-hidden="true" />
@@ -126,7 +126,7 @@ export function LegalPage({ type }) {
           <Printer size={15} /> Print or save as PDF
         </button>
       </header>
-      <DraftNotice />
+      {/* <DraftNotice /> */}
       <div className="legal-layout">
         <aside className="legal-toc no-print" aria-label="Contents">
           <details open>

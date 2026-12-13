@@ -18,8 +18,8 @@ export const COMPANY = {
   name: 'UstaadBid',
   legalName: 'UstadGee.com',
   address: '[[Official business address]]',
-  email: '[[Official support email]]',
-  phone: '[[Contact number]]',
+  email: 'ustaadgee317@gmail.com',
+  phone: '03178548455',
   registration: '[[Registered business details (e.g. registration / NTN number)]]',
 };
 
